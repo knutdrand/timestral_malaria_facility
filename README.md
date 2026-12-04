@@ -17,10 +17,39 @@ cases at health facilities and their districts, 12 weeks ahead, as quantiles.
   horizons of 1 to 32 weeks, but the model was fine-tuned and scored at 12.
 - **What is forecast:** the count as it is reported, with its gaps, not the true number of cases.
 
-## Use
+## Run as a chapkit service
+
+The repository is a [chapkit](https://dhis2-chap.github.io/chapkit) model service, so chap can train (a no-op)
+and predict with it over HTTP.
 
 ```bash
 uv sync
+uv run python main.py            # http://localhost:9090, API docs at /docs
+uv run chapkit test              # end-to-end smoke test against the running service
+```
+
+or with Docker, either built here or pulled from GHCR:
+
+```bash
+docker compose up --build
+docker run -p 9090:8000 ghcr.io/knutdrand/timestral_malaria_facility:latest
+```
+
+- **Data:** weekly `time_period` (`2024-W07`), `location` and `disease_cases`. A missing count is read as zero.
+  Other columns are ignored.
+- **Districts:** a location's district is its `parent`, either a column of the data or a property of the
+  geojson features. Without it, all locations are treated as one district. With district-level data, leave
+  `parent` out: the companion of a district is then the rest of the country, as in training.
+- **Future periods:** taken as the weeks that follow the history, at most 32.
+- **Output:** for every location and future week, 100 samples (`sample_0` to `sample_99`): the forecast
+  quantiles interpolated to the levels 0.01 to 0.99. The service forecasts the locations it is given; it does
+  not add rows for the districts.
+
+To register with chap-core on startup, set `SERVICEKIT_ORCHESTRATOR_URL` (see `compose.yml`).
+
+## Use from Python
+
+```bash
 uv run python example.py
 ```
 
@@ -55,7 +84,8 @@ of the counts.
 
 ## Limits
 
-- One country's data is behind the scores. The model has not been tested elsewhere.
+- One country's data is behind the scores. The model has not been tested elsewhere, and not yet through
+  `chap eval`.
 - Rainfall and temperature are not used. In our tests on the scoring dataset they did not improve the forecasts.
 
 ## Licence
