@@ -1,0 +1,16 @@
+{
+  "base": "mistralai/Timestral-5M",
+  "training_data": "simulated only",
+  "steps": 1500,
+  "batch_size": 64,
+  "lr": 5e-05,
+  "warmup": 100,
+  "weight_decay": 0.01,
+  "context_length": 256,
+  "min_context": 26,
+  "horizon": 12,
+  "parent_share": 0.3,
+  "past_covariates": ["companion"],
+  "known_covariates": ["sin(position in year)", "cos(position in year)"],
+  "seed": 0
+}
