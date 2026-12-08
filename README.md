@@ -90,6 +90,8 @@ of the counts.
 
 ## Licence
 
+The code is under the [MIT licence](LICENSE). The weights are not:
+
 The weights in `weights/` are a modification of Mistral AI's Timestral-5M and stay under its
 [Modified MIT licence](weights/LICENSE) (attribution notice: 2026 - Mistral AI). In particular, you may not use
 them if the global consolidated monthly revenue of your company or employer exceeds $20 million, unless Mistral AI

@@ -126,7 +126,7 @@ info = MLServiceInfo(
     ),
     period_type=PeriodType.weekly,
     required_covariates=[],
-    allow_free_additional_continuous_covariates=True,
+    allow_free_additional_continuous_covariates=False,
     min_prediction_periods=1,
     max_prediction_periods=F.MAX_HORIZON,
 )
