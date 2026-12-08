@@ -67,6 +67,11 @@ The forecast runs one decode block of `TimestralModel.predict_block`, as in trai
 averaging of the released `TimestralForecaster.forecast`. It uses private methods of the `timestral` package, so
 the package is pinned to one commit in `pyproject.toml`.
 
+## Training
+
+`training/` holds the whole pipeline behind the weights: the simulation of the training data, the fine-tuning,
+and a script to score a model on your own weekly data. See [training/README.md](training/README.md).
+
 ## Scores
 
 Scored on a real weekly dataset of nearly 2,000 facilities in about 80 districts that was not used in training, over two

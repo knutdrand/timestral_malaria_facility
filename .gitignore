@@ -3,3 +3,5 @@ __pycache__/
 data/
 *.db*
 .DS_Store
+training/worlds/
+training/run/

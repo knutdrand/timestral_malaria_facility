@@ -1,0 +1,38 @@
+# What a simulated world draws, each uniform between low and high on the given scale. See simulate.py.
+
+# Reporting and noise at the facilities (malaria-sim's reporting and noise modules). "<name>.sd" is the spread
+# between facilities.
+reporting:
+  baseline_cases: {low: 10, high: 400, scale: log}       # treated cases a year at a facility
+  baseline_cases.sd: {low: 0.8, high: 2.5}
+  parent_level_sd: {low: 0.3, high: 2.0}
+  completeness: {low: 0.5, high: 0.995, scale: logit}
+  completeness.sd: {low: 0.0, high: 2.0}
+  outage_rate: {low: 0.0005, high: 0.05, scale: log}
+  outage_max_months: {low: 2, high: 24}
+  late_start_fraction: {low: 0.0, high: 0.25}
+  late_start_max_months: {low: 6, high: 60}
+  closure_rate: {low: 0.0003, high: 0.03, scale: log}
+  recording_noise_sd: {low: 0.0, high: 1.5}
+  recording_noise_ar: {low: 0.05, high: 0.98}
+  level_shift_rate: {low: 0.0005, high: 0.05, scale: log}
+  level_shift_sd: {low: 0.2, high: 1.5}
+  stockout_rate: {low: 0.001, high: 0.1, scale: log}
+  dispersion: {low: 0.5, high: 50, scale: log}
+  outlier_rate: {low: 0.0005, high: 0.03, scale: log}
+
+# The districts' incidence curves (malaria-sim's latent_incidence module): a season and autocorrelated anomalies.
+curve:
+  season_amplitude: {low: 1.2, high: 2.2}            # half the log range between peak and trough
+  season_amplitude_parent_sd: {low: 0.1, high: 0.4}
+  season_peak_month: {low: 1.0, high: 13.0}          # anywhere in the year
+  season_peak_parent_sd: {low: 0.2, high: 0.8}       # months, between the districts of a world
+  incidence_anomaly_sd: {low: 0.4, high: 1.0}
+  incidence_anomaly_ar: {low: 0.5, high: 0.95}       # month to month
+  incidence_anomaly_shared: {low: 0.05, high: 0.5}   # share common to the districts of a world
+
+# Held fixed: reporting changes shared by all facilities are left out.
+fixed:
+  reporting_trend: 0.0
+  recording_noise_shared: 0.0
+  disruption_rate: 0.0
